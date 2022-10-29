@@ -69,3 +69,49 @@ end)
 -- update - unlike the window update method this updates the field alone
 my_field:update()
 ```
+
+## Example script
+```lua
+local cheeseUtils = require("CheeseUtilities")
+
+local window_test = cheeseUtils.new_side_window("test_header", v2(0.5, 0.5))
+
+local firstField = window_test:add_field("left", "right")
+
+do
+	local timer = utils.time_ms() + 100
+	window_test:add_field("idk", "1"):set_update_function(function(field)
+		if timer < utils.time_ms() then
+			timer = utils.time_ms() + 100
+			local fieldValue = tonumber(field.value)
+			fieldValue = fieldValue + 1
+			if fieldValue > 25 then
+				fieldValue = 1
+			end
+			return fieldValue, fieldValue > 10 and "> 10" or "< 10"
+		end
+	end)
+end
+
+window_test:set_position(nil, 0.2)
+
+window_test:set_rect_color(0xAA000000)
+
+menu.create_thread(function()
+	while true do
+		window_test:update()
+		window_test:draw()
+		system.wait(0)
+	end
+end)
+
+menu.add_feature("hide cheese", "toggle", 0, function(f)
+	if f.on then
+		window_test:remove_field(window_test:get_field_by_name("cheese"))
+		firstField:set_value("right")
+	else
+		window_test:add_field("cheese", "menu", 2)
+		firstField:set_value("cheese enabled")
+	end
+end).on = true
+```
