@@ -20,9 +20,6 @@ local my_field = my_window:add_field("left", "right", 2) -- position is optional
 -- remove_field - removes a field
 my_window:remove_field(my_field)
 
--- update_screen_res - gets screen width and height and stores them (used by text scaling)
-my_window:update_screen_res()
-
 -- set_position - takes x and y floats, if nil it will not set
 my_window:set_position(nil, 0.35)
 
