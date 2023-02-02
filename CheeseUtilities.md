@@ -124,28 +124,59 @@ end).on = true
 ]]
 
 --[[
-	creates a horizontal_slider in the middle of the screen, with a hitbox a bit bigger than the drawing size, with a default value of 0.5 ie half
+	creates a horizontal_slider in the middle of the screen,
+	with a hitbox a bit bigger than the drawing size,
+	with a default value of 0.5 ie half
 ]]
-local x_slider = cheeseUtils.mouse.horizontal_slider(v2(), v2(0.1, 0.05), v2(0.095, 0.045), 0.5)
+local x_slider = cheeseUtils.mouse.horizontal_slider(
+	v2(),
+	v2(0.1, 0.05),
+	v2(0.095, 0.045),
+	0.5
+)
 
 x_slider:set_pos(v2(0.1, 0.1))
 
-x_slider:set_draw_function(function(slider) -- this is the default draw function, all sliders have it so no need to use this unless you want a custom function.
+--[[
+	this is the default draw function,
+	all sliders have it so no need to use this unless you want a custom function.
+]]
+x_slider:set_draw_function(function(slider)
 	--[[
-		slider.v2r is a function than modifies the value of a v2 object and returns it, do not store in a variable.
-		it has multiple v2 objects (4 in this case) so calling it multiple times for a function's args is fine
+		slider.v2r is a function than modifies the value of a v2 object and returns it,
+		do not store in a variable.
+
+		it has multiple v2 objects (4 in this case)
+		so calling it multiple times for a function's args is fine
+
 		its better to use this than making a new v2 every frame.
 	]]
-	scriptdraw.draw_rect(slider.pos, slider.v2r(slider.size.x + default_draw_outline.x, slider.size.y + default_draw_outline.y), 0xFFDDDDDD)
-	scriptdraw.draw_rect(slider.pos, slider.size, 0xFF555555)
+	scriptdraw.draw_rect(
+		slider.pos,
+		slider.v2r(
+			slider.size.x + default_draw_outline.x,
+			slider.size.y + default_draw_outline.y
+		),
+		0xFFDDDDDD
+	)
+	scriptdraw.draw_rect(
+		slider.pos,
+		slider.size,
+		0xFF555555
+	)
 
 	local is_one_dimensional = slider.type ~= 3
 	local is_horizontal = slider.type & 1 ~= 0
-	local circle_size = (is_one_dimensional and (is_horizontal and slider.size.y or slider.size.x) or 5)
-	circle_size = is_horizontal and scriptdraw.size_rel_to_pixel_y(circle_size) or scriptdraw.size_rel_to_pixel_x(circle_size)
+
+	local circle_size =
+	(is_one_dimensional and (is_horizontal and slider.size.y or slider.size.x) or 5)
+
+	circle_size =
+	is_horizontal and scriptdraw.size_rel_to_pixel_y(circle_size) or scriptdraw.size_rel_to_pixel_x(circle_size)
 
 	--[[
-		get_screen_pos returns the screen coords of the slider value, if its horizontal or vertical then it'll return a static coord ie `x` will be static in a vertical slider
+		get_screen_pos returns the screen coords of the slider value,
+		if its horizontal or vertical then it'll return a static coord ie `x` will be static in a vertical slider
 		in the case of xy sliders both values will change
 	]]
 	local x, y = slider:get_screen_pos()
@@ -159,12 +190,15 @@ end)
 ]]
 local x_value = x_slider:update()
 
-x_value = x_slider:get_value() -- returns value regardless if it changed or not
+ -- returns value regardless if it changed or not
+x_value = x_slider:get_value()
 
-local within_hitbox = x_slider:is_within_hitbox() -- returns true or false depending if the mouse is within hitbox
+-- returns true or false depending if the mouse is within hitbox
+local within_hitbox = x_slider:is_within_hitbox()
 
 --[[
-	this is true when the slider is activated ie the user clicked on it and is still holding left click
+	this is true when the slider is activated
+	ie the user clicked on it and is still holding left click
 ]]
 x_slider.within_hitbox
 
