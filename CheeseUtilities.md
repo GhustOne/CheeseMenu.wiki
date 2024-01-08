@@ -212,4 +212,99 @@ x_slider.type
 ```
 
 # Buttons
-soon:tm:
+
+## Constructor
+```lua
+- text string [[ the text in the center of the button, the button size will be affected by the text ]]
+
+- pos v2 [[ the position of the button ]]
+
+- bg_color uint32_t [[ background color in hexadecimal format 0xAABBGGRR ]]
+
+- text_color uint32_t [[ text color in hexadecimal format 0xAABBGGRR ]]
+
+- hover_bg_color uint32_t|nil [[ hover background color in hexadecimal format 0xAABBGGRR,
+                                 if nil then the opposite of bg_color will be used ]]
+
+- hover_text_color uint32_t|nil [[ hover text color, same as hover background color ]]
+
+- font number|nil [[ spritefont ids provided by the menu and register_spritefont ]]
+
+- text_scale float|nil [[ float scale of the text, this will influence button size ]]
+
+- text_shadow bool|nil [[ button text shadow ]]
+
+- callback_function function|nil [[ function to run when the button is clicked ]]
+```
+```lua
+table button    cheeseUtils.mouse.button()
+```
+## Methods
+```lua
+local myButton = cheeseUtils.mouse.button("Center Text", v2(0, 0), 0xFFFFFFFF, 0xFF000000, nil, nil, 0, 1, false, nil)
+
+--[[ draws and updates the button for one frame, everything is handled by it. should run in a loop
+     disable_control, if true, stops the mouse from interacting with the button]]
+myButton:update(disable_control: boolean)
+
+--[[ sets all of the aforementioned, do_not_resize tells it to not change the size of the button ]]
+myButton:set_button_text(text: string, scale: float, font: integer id, do_not_resize: boolean)
+
+--[[ manually sets the size of the button ]]
+myButton:set_size(relative_size: v2)
+
+--[[ manually sets the hitbox of the button ]]
+myButton:set_hitbox(relative_size: v2)
+
+myButton:set_pos(relative_positon: v2)
+
+myButton:set_button_colors(bg_color: uint32_t, text_color: uint32_t, hover_bg_color: uint32_t, hover_text_color: uint32_t)
+
+--[[ the hint to appear when hovering over the button for a set (delay) amount of time ]]
+myButton:set_button_hint(hint: string, delay: int ms, scale: float, font: integer id, bg_color: uint32_t, text_color: uint32_t)
+
+--[[
+    the function that draws the button, its given 2 parameters
+     function(button: table, is_hovering: boolean)
+         scriptdraw.draw_rect(button.pos, button.size, is_hovering and 0xFF000000 or 0xFFFFFFFF)
+     end
+]]
+myButton:set_draw_function(func: function)
+```
+## Example Script
+```lua
+local cheeseUtils = require("CheeseUtilities")
+
+local myButton = cheeseUtils.mouse.button("Center Text", v2(0, 0), 0xFFFFFFFF, 0xFF000000, nil, nil, 0, 1, false, function(button)
+	menu.notify("Get spammed")
+	return button.text .. " has been clicked"
+end)
+
+local myButton2 = cheeseUtils.mouse.button("Center Text", v2(0.5, 0), 0xFFFFFFFF, 0xFF000000, nil, nil, 0, 1, false, nil)
+
+menu.create_thread(function()
+	local enable_mouse = MenuKey()
+	enable_mouse:push_str("X")
+
+	while true do
+		local is_mouse_enabled = enable_mouse:is_down()
+
+		if is_mouse_enabled then
+			cheeseUtils.mouse.enable(true) -- true to draw the mouse triangle
+		end
+
+		-- flipping is_mouse_enabled because if its disabled then disable_control should be true
+		local return_string = myButton:update(not is_mouse_enabled)
+		local has_been_clicked = myButton2:update(not is_mouse_enabled)
+
+		if return_string then
+			menu.notify(return_string)
+		end
+
+		if has_been_clicked then
+			menu.notify("Button 2 has been clicked")
+		end
+
+		system.wait()
+	end
+end)
