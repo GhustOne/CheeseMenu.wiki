@@ -274,12 +274,12 @@ myButton:set_draw_function(func: function)
 ```lua
 local cheeseUtils = require("CheeseUtilities")
 
-local myButton = cheeseUtils.mouse.button("Center Text", v2(0, 0), 0xFFFFFFFF, 0xFF000000, nil, nil, 0, 1, false, function(button)
+local myButton = cheeseUtils.mouse.button("Center Text", v2(0, 0), 0xFFFFFFFF, 0xFF000000, 0xFF000000, 0xFFFFFFFF, 0, 1, false, function(button)
 	menu.notify("Get spammed")
 	return button.text .. " has been clicked"
 end)
 
-local myButton2 = cheeseUtils.mouse.button("Center Text", v2(0.5, 0), 0xFFFFFFFF, 0xFF000000, nil, nil, 0, 1, false, nil)
+local myButton2 = cheeseUtils.mouse.button("Center Text", v2(0.5, 0), 0xFFFFFFFF, 0xFF000000, 0xFF000000, 0xFFFFFFFF, 0, 1, false, nil)
 
 menu.create_thread(function()
 	local enable_mouse = MenuKey()
