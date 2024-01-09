@@ -223,10 +223,9 @@ x_slider.type
 
 - text_color uint32_t [[ text color in hexadecimal format 0xAABBGGRR ]]
 
-- hover_bg_color uint32_t|nil [[ hover background color in hexadecimal format 0xAABBGGRR,
-                                 if nil then the opposite of bg_color will be used ]]
+- hover_bg_color uint32_t|nil [[ hover background color in hexadecimal format 0xAABBGGRR ]]
 
-- hover_text_color uint32_t|nil [[ hover text color, same as hover background color ]]
+- hover_text_color uint32_t|nil [[ hover text color in hexadecimal format 0xAABBGGRR ]]
 
 - font number|nil [[ spritefont ids provided by the menu and register_spritefont ]]
 
@@ -237,11 +236,11 @@ x_slider.type
 - callback_function function|nil [[ function to run when the button is clicked ]]
 ```
 ```lua
-table button    cheeseUtils.mouse.button()
+table button    cheeseUtils.mouse.button(text, pos, bg_color, text_color, hover_bg_color, hover_text_color, font, text_scale, text_shadow, callback_function)
 ```
 ## Methods
 ```lua
-local myButton = cheeseUtils.mouse.button("Center Text", v2(0, 0), 0xFFFFFFFF, 0xFF000000, nil, nil, 0, 1, false, nil)
+local myButton = cheeseUtils.mouse.button("Center Text", v2(0, 0), 0xFFFFFFFF, 0xFF000000, 0xFF000000, 0xFFFFFFFF, 0, 1, false, nil)
 
 --[[ draws and updates the button for one frame, everything is handled by it. should run in a loop
      disable_control, if true, stops the mouse from interacting with the button]]
